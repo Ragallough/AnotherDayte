@@ -7,6 +7,8 @@ public class InteractionBox : MonoBehaviour
 
     public GameObject Dialogue;
     public GameObject Indicator;
+    public GameManagerSingleton GameManager;
+    public string CharacterName;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,6 +31,11 @@ public class InteractionBox : MonoBehaviour
             {
                 Dialogue.SetActive(true);
                 Indicator.SetActive(true);
+
+                if (GameManager != null && CharacterName!= null)
+                {
+                    GameManager.PromDate = CharacterName;
+                }
             }
         }
     }

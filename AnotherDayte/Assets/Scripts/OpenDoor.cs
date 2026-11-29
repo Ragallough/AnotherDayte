@@ -13,6 +13,8 @@ public class OpenDoor : MonoBehaviour
 
     public Vector3 playerPosition;
 
+    public InputActionReference interactButton;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -40,6 +42,7 @@ public class OpenDoor : MonoBehaviour
 
         Indicator.SetActive(false);
     }
+
 
     public void OnInteract()
     {
