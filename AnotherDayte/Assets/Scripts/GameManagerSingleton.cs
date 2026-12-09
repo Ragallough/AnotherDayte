@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManagerSingleton : MonoBehaviour
 {
@@ -19,6 +20,8 @@ public class GameManagerSingleton : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        Debug.Log("Loaded");
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -31,5 +34,10 @@ public class GameManagerSingleton : MonoBehaviour
     void Update()
     {
         
+    }
+
+    void OnSceneLoaded(Scene loadedScene)
+    {
+        Debug.Log("Scene Loaded: " + loadedScene.name);
     }
 }
