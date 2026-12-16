@@ -1,3 +1,4 @@
+using Fungus;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,6 +9,12 @@ public class GameManagerSingleton : MonoBehaviour
     public int LoopNumber;
 
     public string PromDate;
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
 
     private void Awake()
     {
@@ -36,8 +43,13 @@ public class GameManagerSingleton : MonoBehaviour
         
     }
 
-    void OnSceneLoaded(Scene loadedScene)
+    void OnSceneLoaded(Scene loadedScene, LoadSceneMode mode)
     {
         Debug.Log("Scene Loaded: " + loadedScene.name);
+
+        Flowchart dateFlowchart = GameObject.Find("DateFlowchart").GetComponent<Flowchart>();
+
+        dateFlowchart.SetStringVariable("DateName", PromDate);
+        
     }
 }
