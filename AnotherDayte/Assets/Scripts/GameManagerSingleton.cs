@@ -47,9 +47,11 @@ public class GameManagerSingleton : MonoBehaviour
     {
         Debug.Log("Scene Loaded: " + loadedScene.name);
 
-        Flowchart dateFlowchart = GameObject.Find("DateFlowchart").GetComponent<Flowchart>();
+        if (loadedScene.name == "Prom Scene")
+        {
+            Flowchart dateFlowchart = GameObject.Find("DateFlowchart").GetComponent<Flowchart>();
 
-        dateFlowchart.SetStringVariable("DateName", PromDate);
-        
+            dateFlowchart.SetStringVariable("DateName", PromDate);
+        }
     }
 }
